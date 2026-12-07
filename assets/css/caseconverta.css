@@ -1,0 +1,987 @@
+/*! CaseConverta v1.6.1 */
+
+:root {
+  --ccv-ink: #2b0b3f;
+  --ccv-ink-soft: #6b5d7b;
+  --ccv-accent: #6d28d9;
+  --ccv-line: #ece6f4;
+  --ccv-frame-bg: #e9e3f5;
+  --ccv-ring-speed: 4s;
+  --ccv-select-bg: #2b0b3f;
+  --ccv-select-hover: #4c1d95;
+  --ccv-font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.ccv-root,
+.ccv-portal {
+  --ccv-card: #ffffff;
+  --ccv-text: #111827;
+  --ccv-muted: #6b7280;
+  --ccv-radius: 22px;
+  --ccv-icon-bg: rgba(255, 255, 255, 0.06);
+  --ccv-icon-size: 40px;
+  --ccv-primary-1: #6366f1;
+  --ccv-primary-2: #7c3aed;
+  --ccv-link: #4f46e5;
+  --ccv-scroll: #9d25d5;
+  --ccv-scroll-hover: #7f1fb0;
+  --ccv-textarea-h: 150px;
+  --ccv-input-size: 19px;
+  --ccv-gap: 14px;
+}
+
+.ccv-root {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  color: var(--ccv-text);
+}
+
+.ccv-root *,
+.ccv-root *::before,
+.ccv-root *::after,
+.ccv-portal,
+.ccv-portal *,
+.ccv-portal *::before,
+.ccv-portal *::after {
+  box-sizing: border-box;
+}
+
+.ccv-root [hidden],
+.ccv-portal [hidden] {
+  display: none !important;
+}
+
+.ccv-root .ccv-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.ccv-root .ccv-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Heading keeps the theme / Elementor Kit typography, but long words (big H1 on
+   mobile) wrap instead of overflowing the widget. */
+.ccv-root .ccv-title {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  /* Hyphenate only long words (10+ letters) that would not fit on a line. */
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 4;
+  hyphenate-limit-chars: 10 4 4;
+}
+
+.ccv-root .ccv-intro {
+  max-width: 100%;
+  margin: 0 0 18px;
+  color: var(--ccv-muted);
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.ccv-root.ccv-align-left .ccv-title,
+.ccv-root.ccv-align-left .ccv-intro {
+  text-align: left;
+}
+
+.ccv-root.ccv-align-center .ccv-title,
+.ccv-root.ccv-align-center .ccv-intro {
+  text-align: center;
+}
+
+.ccv-root.ccv-align-right .ccv-title,
+.ccv-root.ccv-align-right .ccv-intro {
+  text-align: right;
+}
+
+.ccv-root .ccv-intro > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Input card ----------
+   Animated gradient ring: .ccv-frame clips a large rotating conic gradient (.ccv-ring);
+   the white card sits on top, so only a 2px band of the ring shows around it. */
+
+.ccv-root .ccv-frame {
+  position: relative;
+  isolation: isolate;
+  padding: 2px;
+  margin-bottom: 18px;
+  border-radius: calc(var(--ccv-radius) + 2px);
+  overflow: hidden;
+  background: var(--ccv-frame-bg);
+  box-shadow: 0 30px 80px -30px rgba(76, 29, 149, 0.35), 0 2px 6px rgba(43, 11, 63, 0.06);
+}
+
+.ccv-root .ccv-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 1400px;
+  height: 1400px;
+  margin: -700px 0 0 -700px;
+  background: conic-gradient(from 0deg, transparent 0deg, #8b5cf6 50deg, #ec4899 95deg, #60a5fa 140deg, transparent 180deg, transparent 195deg, #a78bfa 240deg, #60a5fa 290deg, transparent 335deg);
+  animation: ccv-spin var(--ccv-ring-speed) linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes ccv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ccv-root .ccv-input-card {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--ccv-radius);
+  background: #fff;
+  overflow: hidden;
+}
+
+.ccv-root .ccv-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0ecf6;
+  background: transparent;
+}
+
+.ccv-root .ccv-stats--compact {
+  justify-content: flex-end;
+}
+
+.ccv-root .ccv-stats-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.ccv-root .ccv-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ccv-font);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ccv-ink);
+}
+
+.ccv-root .ccv-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: ccv-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ccv-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.ccv-root .ccv-stat {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-family: var(--ccv-font);
+  font-size: 13px;
+  color: var(--ccv-ink-soft);
+}
+
+.ccv-root .ccv-stat strong {
+  font-weight: 600;
+  color: var(--ccv-ink);
+}
+
+.ccv-root .ccv-stat .ccv-muted {
+  color: var(--ccv-ink-soft);
+}
+
+.ccv-root .ccv-muted,
+.ccv-portal .ccv-muted {
+  color: var(--ccv-muted);
+  font-size: 13px;
+}
+
+.ccv-root .ccv-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  margin-left: auto;
+}
+
+/* Buttons: every state is declared so theme / Elementor Kit button styles do not leak
+   in; size-critical properties are !important (themes often set big button sizes). */
+.ccv-root .ccv-btn,
+.ccv-root .ccv-btn:hover,
+.ccv-root .ccv-btn:focus,
+.ccv-root .ccv-btn:active {
+  border: 1px solid var(--ccv-line);
+  padding: 0 12px !important;
+  border-radius: 10px;
+  background: #fff;
+  color: #4a3a5c;
+  cursor: pointer;
+  font-family: var(--ccv-font) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  line-height: 1 !important;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: none;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 34px !important;
+  min-height: 0 !important;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.ccv-root .ccv-btn:hover {
+  background: #faf8fd;
+}
+
+.ccv-root .ccv-btn.ccv-btn--primary,
+.ccv-root .ccv-btn.ccv-btn--primary:focus,
+.ccv-root .ccv-btn.ccv-btn--primary:active {
+  border-color: var(--ccv-select-bg);
+  background: var(--ccv-select-bg);
+  color: #fff;
+}
+
+.ccv-root .ccv-btn.ccv-btn--primary:hover {
+  border-color: var(--ccv-select-hover);
+  background: var(--ccv-select-hover);
+  color: #fff;
+}
+
+.ccv-root .ccv-controls .ccv-btn {
+  display: none;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: background-color 0.2s, opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ccv-root .ccv-controls .ccv-btn.is-visible {
+  display: flex;
+  opacity: 1;
+  transform: scale(1);
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.ccv-root .ccv-controls .ccv-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+.ccv-root .ccv-controls .ccv-paste-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ccv-root .ccv-input-wrap {
+  position: relative;
+  padding: 22px 24px 16px;
+}
+
+.ccv-root textarea.ccv-text,
+.ccv-root textarea.ccv-text:hover,
+.ccv-root textarea.ccv-text:focus {
+  display: block;
+  width: 100%;
+  /* Not !important: dragging the resize handle sets an inline height. */
+  height: var(--ccv-textarea-h);
+  min-height: var(--ccv-textarea-h) !important;
+  max-height: none !important;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0;
+  padding: 0 !important;
+  font-family: var(--ccv-font) !important;
+  font-size: var(--ccv-input-size) !important;
+  font-weight: 400;
+  line-height: 1.6 !important;
+  letter-spacing: normal;
+  color: var(--ccv-ink);
+  resize: vertical !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  /* Themes often animate form fields (transition: all); it would lag the auto-height. */
+  transition: none;
+}
+
+/* Animated "typewriter" placeholder, laid over the empty text area by the JS. */
+.ccv-root .ccv-typing {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 22px;
+  pointer-events: none;
+  font-family: var(--ccv-font);
+  font-size: var(--ccv-input-size);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #9a8daa;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ccv-root .ccv-typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 22px;
+  margin-left: 2px;
+  vertical-align: -4px;
+  background: var(--ccv-accent);
+  animation: ccv-blink 1s steps(1) infinite;
+}
+
+.ccv-root .ccv-typing.is-static .ccv-typing-caret {
+  display: none;
+}
+
+@keyframes ccv-blink {
+  50% { opacity: 0; }
+}
+
+.ccv-root .ccv-noscript {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 14px;
+}
+
+/* ---------- Formats ---------- */
+
+.ccv-root .ccv-formats-section {
+  margin-top: 8px;
+}
+
+.ccv-root .ccv-formats-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 12px;
+}
+
+.ccv-root .ccv-format-count {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ccv-text);
+}
+
+.ccv-root .ccv-format-sub {
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+
+.ccv-root .ccv-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: var(--ccv-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 720px) {
+  .ccv-root .ccv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .ccv-root .ccv-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A single tool takes the full width; two tools share it 50 / 50 (stacked on phones). */
+.ccv-root .ccv-grid.ccv-grid--count-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 720px) {
+  .ccv-root .ccv-grid.ccv-grid--count-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ccv-root .ccv-card {
+  background: var(--ccv-card);
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform 0.18s, box-shadow 0.18s;
+  position: relative;
+}
+
+.ccv-root .ccv-card::before,
+.ccv-root .ccv-card::marker {
+  content: none;
+}
+
+.ccv-root .ccv-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.08);
+}
+
+.ccv-root .ccv-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  color: #fff;
+}
+
+.ccv-root .ccv-card-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.ccv-root .ccv-icon-box {
+  width: var(--ccv-icon-size);
+  height: var(--ccv-icon-size);
+  min-width: var(--ccv-icon-size);
+  border-radius: 10px;
+  background: var(--ccv-icon-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  border: 1px solid #fff;
+  box-shadow: inset 0 -6px 12px rgba(255, 255, 255, 0.02);
+}
+
+.ccv-root .ccv-card-meta {
+  min-width: 0;
+}
+
+.ccv-root .ccv-card-name {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+
+.ccv-root .ccv-card-desc {
+  margin: 2px 0 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.92);
+  overflow-wrap: anywhere;
+}
+
+.ccv-root .ccv-card .ccv-copy-btn,
+.ccv-root .ccv-card .ccv-copy-btn:hover,
+.ccv-root .ccv-card .ccv-copy-btn:focus,
+.ccv-root .ccv-card .ccv-copy-btn:active {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #00000024;
+  color: #fff;
+  margin: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  /* Sized from its content; !important so theme button sizes cannot stretch it. */
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 32px !important;
+  min-height: 0 !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.ccv-root .ccv-card .ccv-copy-btn:hover {
+  background-color: #00000038;
+}
+
+.ccv-root .ccv-card .ccv-copy-btn:disabled,
+.ccv-root .ccv-card .ccv-copy-btn:disabled:hover {
+  cursor: default;
+  opacity: 0.55;
+  background-color: #00000024;
+}
+
+.ccv-root .ccv-copy-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.ccv-root .ccv-card .ccv-copy-btn svg {
+  width: 14px !important;
+  height: 14px !important;
+  display: block;
+}
+
+/* "Copy" and "Copied" share one grid cell: the button keeps the width of the longer
+   label in any language, so it does not jump when the label changes. */
+.ccv-root .ccv-copy-label {
+  display: inline-grid;
+}
+
+.ccv-root .ccv-copy-label > span {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.ccv-root .ccv-copied-text,
+.ccv-root .ccv-copy-btn.is-copied .ccv-copy-text {
+  visibility: hidden;
+}
+
+.ccv-root .ccv-copy-btn.is-copied .ccv-copied-text {
+  visibility: visible;
+}
+
+.ccv-root .ccv-card-body {
+  flex: 1 1 auto;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ccv-text);
+  word-break: break-word;
+  white-space: pre-wrap;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.01));
+}
+
+.ccv-root .ccv-card-body.is-placeholder {
+  color: var(--ccv-muted);
+  white-space: normal;
+}
+
+.ccv-root .ccv-card-body.is-collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  white-space: normal;
+  min-height: calc(1.55em * 3 + 28px);
+  max-height: calc(1.55em * 3 + 28px);
+  position: relative;
+}
+
+.ccv-root .ccv-card-body.is-collapsed::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), var(--ccv-card));
+  pointer-events: none;
+}
+
+/* A single tool mirrors the text area: same text size, and both boxes grow with the
+   text (the JS keeps their heights equal), starting at the text area height. */
+.ccv-root .ccv-grid--count-1 .ccv-card-body {
+  min-height: var(--ccv-textarea-h);
+  padding: 16px;
+  font-size: var(--ccv-input-size);
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+.ccv-root.ccv-root--single textarea.ccv-text,
+.ccv-root.ccv-root--single textarea.ccv-text:hover,
+.ccv-root.ccv-root--single textarea.ccv-text:focus {
+  max-height: none !important;
+  overflow-y: hidden !important;
+  resize: none !important;
+}
+
+.ccv-root .ccv-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 14px 14px;
+}
+
+.ccv-root .ccv-text-btn,
+.ccv-root .ccv-text-btn:hover,
+.ccv-root .ccv-text-btn:focus,
+.ccv-root .ccv-text-btn:active {
+  border: 0;
+  background: transparent;
+  color: var(--ccv-link);
+  font-size: 13px !important;
+  font-weight: 600;
+  line-height: 1.3 !important;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+  padding: 5px 10px !important;
+  margin: 0;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  border-radius: 10px;
+}
+
+.ccv-root .ccv-text-btn:hover {
+  background: rgba(79, 70, 229, 0.08);
+}
+
+.ccv-root button:focus-visible,
+.ccv-portal button:focus-visible {
+  outline: 2px solid var(--ccv-accent);
+  outline-offset: 2px;
+}
+
+.ccv-root .ccv-g-blue    { background: linear-gradient(90deg, #6366f1, #60a5fa); }
+.ccv-root .ccv-g-purple  { background: linear-gradient(90deg, #ec4899, #a78bfa); }
+.ccv-root .ccv-g-emerald { background: linear-gradient(90deg, #06b6d4, #34d399); }
+.ccv-root .ccv-g-amber   { background: linear-gradient(90deg, #fb923c, #f59e0b); }
+.ccv-root .ccv-g-cyan    { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+.ccv-root .ccv-g-violet  { background: linear-gradient(90deg, #7c3aed, #8b5cf6); }
+.ccv-root .ccv-g-lime    { background: linear-gradient(90deg, #10b981, #a3e635); }
+.ccv-root .ccv-g-rose    { background: linear-gradient(90deg, #ef4444, #fb7185); }
+.ccv-root .ccv-g-orange  { background: linear-gradient(90deg, #f97316, #fb923c); }
+.ccv-root .ccv-g-teal    { background: linear-gradient(90deg, #06b6d4, #2dd4bf); }
+.ccv-root .ccv-g-fuchsia { background: linear-gradient(90deg, #fb7185, #f0abfc); }
+.ccv-root .ccv-g-indigo  { background: linear-gradient(90deg, #6366f1, #818cf8); }
+
+.ccv-admin-notice {
+  padding: 12px 16px;
+  border-left: 4px solid #d63638;
+  background: #fcf0f1;
+  color: #3c434a;
+  font-size: 14px;
+}
+
+/* ---------- Toast + modal (rendered at the end of <body>) ---------- */
+
+.ccv-portal.ccv-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: calc(100vw - 40px);
+  background: #111827;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.22s, transform 0.22s;
+  pointer-events: none;
+  z-index: 99999;
+}
+
+.ccv-portal.ccv-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.ccv-modal-open,
+html.ccv-modal-open body {
+  overflow: hidden;
+}
+
+.ccv-portal.ccv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.54);
+  z-index: 100000;
+}
+
+.ccv-portal.ccv-modal-backdrop.is-open {
+  display: flex;
+}
+
+.ccv-portal .ccv-modal {
+  width: min(92vw, 760px);
+  max-height: min(80vh, 720px);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.24);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ccv-portal .ccv-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ccv-portal .ccv-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ccv-text);
+}
+
+.ccv-portal .ccv-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ccv-portal .ccv-icon-btn,
+.ccv-portal .ccv-icon-btn:hover,
+.ccv-portal .ccv-icon-btn:focus,
+.ccv-portal .ccv-icon-btn:active {
+  border: 0;
+  background: #f3f4f6;
+  color: #111827;
+  width: 40px !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.ccv-portal .ccv-icon-btn:hover {
+  background: #e5e7eb;
+}
+
+.ccv-portal .ccv-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ccv-portal .ccv-modal-body {
+  padding: 18px;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  font-size: 14px;
+  color: var(--ccv-text);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: linear-gradient(180deg, #fff, #f8fafc);
+  max-height: min(60vh, 520px) !important;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.ccv-portal .ccv-modal-body:focus {
+  outline: none;
+}
+
+/* ---------- Scrollbars ----------
+   Chrome / Edge / Safari: purple ::-webkit-scrollbar, always visible (also with macOS
+   overlay scrollbars and themes that hide scrollbars). Firefox: scrollbar-color. */
+
+@supports not selector(::-webkit-scrollbar) {
+  .ccv-root textarea.ccv-text,
+  .ccv-portal .ccv-modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ccv-scroll) rgba(157, 37, 213, 0.12);
+  }
+}
+
+.ccv-root textarea.ccv-text::-webkit-scrollbar,
+.ccv-portal .ccv-modal-body::-webkit-scrollbar {
+  display: block !important;
+  width: 10px !important;
+}
+
+.ccv-root textarea.ccv-text::-webkit-scrollbar-track,
+.ccv-portal .ccv-modal-body::-webkit-scrollbar-track {
+  background: rgba(157, 37, 213, 0.12);
+  border-radius: 999px;
+}
+
+.ccv-root textarea.ccv-text::-webkit-scrollbar-thumb,
+.ccv-portal .ccv-modal-body::-webkit-scrollbar-thumb {
+  background: var(--ccv-scroll);
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+}
+
+.ccv-root textarea.ccv-text::-webkit-scrollbar-thumb:hover,
+.ccv-portal .ccv-modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--ccv-scroll-hover);
+}
+
+/* ---------- Small screens / motion ---------- */
+
+/* Phones: compact bar so the counters and the Clear / Select buttons stay on one line. */
+@media (max-width: 600px) {
+  /* Buttons always stay on the right of the first line; only the counters may wrap. */
+  .ccv-root .ccv-stats {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+  .ccv-root .ccv-stats-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px 10px;
+  }
+  .ccv-root .ccv-controls {
+    flex: 0 0 auto;
+  }
+  .ccv-root .ccv-live,
+  .ccv-root .ccv-stat {
+    font-size: 12px;
+  }
+  .ccv-root .ccv-live {
+    gap: 5px;
+  }
+  .ccv-root .ccv-live-dot {
+    width: 6px;
+    height: 6px;
+  }
+  .ccv-root .ccv-controls {
+    gap: 6px;
+  }
+  .ccv-root .ccv-btn,
+  .ccv-root .ccv-btn:hover,
+  .ccv-root .ccv-btn:focus,
+  .ccv-root .ccv-btn:active {
+    height: 32px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Clear becomes an icon button (its name stays available to screen readers). */
+  .ccv-root .ccv-clear-btn .ccv-btn-label {
+    display: none;
+  }
+  .ccv-root .ccv-controls .ccv-clear-btn,
+  .ccv-root .ccv-controls .ccv-clear-btn:hover,
+  .ccv-root .ccv-controls .ccv-clear-btn:focus,
+  .ccv-root .ccv-controls .ccv-clear-btn:active {
+    width: 32px !important;
+    padding: 0 !important;
+  }
+
+  .ccv-root {
+    padding: 12px;
+  }
+  .ccv-root .ccv-stats {
+    padding: 12px 14px;
+    gap: 8px 10px;
+  }
+  .ccv-root .ccv-input-wrap {
+    padding: 18px 16px 14px;
+  }
+  .ccv-root .ccv-typing {
+    left: 16px;
+    right: 16px;
+    top: 18px;
+  }
+  .ccv-root .ccv-format-sub {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccv-root .ccv-ring {
+    animation-duration: 20s;
+  }
+  .ccv-root .ccv-live-dot {
+    animation: none;
+  }
+  .ccv-root .ccv-card,
+  .ccv-root .ccv-controls .ccv-btn,
+  .ccv-portal.ccv-toast {
+    transition: none;
+  }
+  .ccv-root .ccv-card:hover {
+    transform: none;
+  }
+}
